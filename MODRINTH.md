@@ -203,7 +203,7 @@ PackBranding is **client-side only** — players don't need it on the server, an
 
 ## ✅ Requirements
 
-- Minecraft **26.3**
+- Minecraft **26.4**
 - Fabric Loader **0.19.5+**
 - Fabric API
 

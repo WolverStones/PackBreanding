@@ -4,7 +4,8 @@ import cz.wolverstone.agonia.packbranding.PackBranding;
 import cz.wolverstone.agonia.packbranding.client.config.MenuConfig;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 
 import java.io.IOException;
@@ -67,9 +68,9 @@ public final class MenuButtonTextures {
 
         try (InputStream stream = Files.newInputStream(file)) {
             NativeImage image = NativeImage.read(stream);
-            DynamicTexture texture = new DynamicTexture(() -> "packbranding-button-" + key, image);
+            TextureResources texture = TextureResources.from2dImage(() -> "packbranding-button-" + key, image);
             Identifier id = Identifier.fromNamespaceAndPath(PackBranding.MOD_ID, "button/" + sanitize(key));
-            Minecraft.getInstance().getTextureManager().register(id, texture);
+            Minecraft.getInstance().getTextureManager().registerProvider(id, new ExternalTextureProvider(texture));
             REGISTERED.put(key, id);
             PackBranding.LOGGER.info("Loaded menu button icon: {}", file);
         } catch (IOException e) {

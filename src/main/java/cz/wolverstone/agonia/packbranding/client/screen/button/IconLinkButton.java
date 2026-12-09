@@ -9,7 +9,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -79,7 +79,7 @@ public class IconLinkButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
+    protected void extractContents(GuiGraphicsExtractor extractor) {
         // Draw the vanilla button background first (AbstractButton does NOT do this
         // automatically in 26.2), then the icon centered on top.
         extractDefaultSprite(extractor);
@@ -92,11 +92,11 @@ public class IconLinkButton extends AbstractButton {
         int color = (Mth.ceil(getAlpha() * 255.0F) << 24) | 0xFFFFFF;
         if (sprite) {
             // Atlas sprite (vanilla or another mod's GUI sprite).
-            extractor.blitSprite(RenderPipelines.GUI_TEXTURED, icon, iconX, iconY,
+            extractor.blitSprite(GuiPipeline.TEXTURED, icon, iconX, iconY,
                     ICON_SIZE, ICON_SIZE, color);
         } else {
             // Standalone dynamic texture loaded from a PNG file.
-            extractor.blit(RenderPipelines.GUI_TEXTURED, icon, iconX, iconY, 0.0F, 0.0F,
+            extractor.blit(GuiPipeline.TEXTURED, icon, iconX, iconY, 0.0F, 0.0F,
                     ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE, color);
         }
     }

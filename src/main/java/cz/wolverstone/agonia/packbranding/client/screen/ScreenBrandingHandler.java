@@ -221,7 +221,7 @@ public final class ScreenBrandingHandler {
 
         for (AbstractWidget widget : widgets) {
             if (widget instanceof Button button && realmsLabel.equals(button.getMessage().getString())) {
-                button.visible = false;
+                button.setVisible(false);
                 button.active = false;
             }
         }

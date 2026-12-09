@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class RealmsNotificationMixin {
 
     @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-    private void onExtractRenderState(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    private void onExtractRenderState(GuiGraphicsExtractor extractor, CallbackInfo ci) {
         if (MenuConfig.getInstance().isHideRealmsButton()) {
             ci.cancel();
         }
