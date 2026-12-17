@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+- Added support for Minecraft 26.4.1 (also still works on 26.4).
+- Updated Fabric API to 0.169.5.
+
 ## 1.4.0
 - Updated for Minecraft 26.4.
 - Menu icon button textures now use the new texture provider API, and the button renders with the new GUI pipeline.
